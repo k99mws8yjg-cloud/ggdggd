@@ -1,0 +1,20 @@
+# Зависимости
+node_modules/
+
+# Служебные файлы ОС
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Файлы редакторов
+.vscode/
+.idea/
+*.swp
+
+# Логи
+*.log
+npm-debug.log*
+
+# Временные файлы
+*.tmp
+*.bak

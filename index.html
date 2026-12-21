@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Умный список покупок: добавляйте товары по категориям, отмечайте купленное и следите за прогрессом." />
+  <title>Список покупок — умный помощник</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#app">Перейти к списку покупок</a>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="#top">
+        <span class="logo__icon" aria-hidden="true">🛒</span>
+        <span class="logo__text">Список покупок</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="#app">Список</a>
+        <a class="nav__link" href="#how">Как это работает</a>
+        <a class="nav__link" href="#tips">Советы</a>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="profile-btn" id="profileBtn" aria-label="Открыть профиль">
+          <span class="profile-btn__avatar" id="profileAvatar">👤</span>
+          <span class="profile-btn__name" id="profileName">Профиль</span>
+        </button>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+          <span class="theme-toggle__icon" id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Планируйте покупки заранее</p>
+          <h1 class="hero__title" id="heroTitle">Список покупок, который всегда под рукой</h1>
+          <p class="hero__text">
+            Добавляйте товары по категориям, отмечайте купленное и следите за прогрессом.
+            Список сохраняется в вашем браузере — ничего не потеряется.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#app">Начать список</a>
+            <a class="btn btn--ghost" href="#how">Как это работает</a>
+          </div>
+        </div>
+
+        <div class="hero__mock" aria-hidden="true">
+          <div class="mock-card">
+            <div class="mock-card__head">
+              <span class="mock-card__dot"></span>
+              <span class="mock-card__title">Мой список</span>
+            </div>
+            <ul class="mock-list">
+              <li class="mock-item"><span class="mock-check mock-check--done">✓</span> Молоко</li>
+              <li class="mock-item"><span class="mock-check mock-check--done">✓</span> Хлеб</li>
+              <li class="mock-item"><span class="mock-check"></span> Яблоки</li>
+              <li class="mock-item"><span class="mock-check"></span> Мыло</li>
+            </ul>
+            <div class="mock-progress"><span class="mock-progress__bar"></span></div>
+            <p class="mock-caption">Куплено 2 из 4</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app" id="app" aria-labelledby="appTitle">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="appTitle">Мой список</h2>
+          <p class="section-subtitle">
+            Добавляйте товары, отмечайте купленное и удаляйте лишнее — всё без перезагрузки страницы.
+          </p>
+        </header>
+
+        <div class="app__layout">
+          <article class="card card--form" aria-labelledby="formTitle">
+            <h3 class="card__title" id="formTitle">Добавить товар</h3>
+
+            <form class="form" id="itemForm" novalidate>
+              <div class="form__field">
+                <label class="form__label" for="itemName">Название</label>
+                <input
+                  class="form__control"
+                  type="text"
+                  id="itemName"
+                  name="name"
+                  placeholder="Например, молоко"
+                  maxlength="60"
+                  autocomplete="off"
+                  aria-describedby="nameError"
+                  required
+                />
+                <p class="form__error" id="nameError" role="alert"></p>
+              </div>
+
+              <div class="form__row">
+                <div class="form__field">
+                  <label class="form__label" for="itemCategory">Категория</label>
+                  <select class="form__control" id="itemCategory" name="category">
+                    <option value="products">🥦 Продукты</option>
+                    <option value="drinks">🥤 Напитки</option>
+                    <option value="household">🧼 Бытовая химия</option>
+                    <option value="pharmacy">💊 Аптека</option>
+                    <option value="other">📦 Другое</option>
+                  </select>
+                </div>
+
+                <div class="form__field">
+                  <label class="form__label" for="itemQty">Количество</label>
+                  <input
+                    class="form__control"
+                    type="number"
+                    id="itemQty"
+                    name="quantity"
+                    min="1"
+                    max="99"
+                    value="1"
+                    inputmode="numeric"
+                  />
+                </div>
+              </div>
+
+              <button class="btn btn--primary btn--full" type="submit">Добавить в список</button>
+            </form>
+          </article>
+
+          <article class="card card--list" aria-labelledby="listTitle">
+            <div class="list__head">
+              <h3 class="card__title" id="listTitle">Товары</h3>
+              <p class="list__count" id="listCount">0 товаров</p>
+            </div>
+
+            <div class="toolbar">
+              <div class="segmented" role="group" aria-label="Фильтр по статусу">
+                <button class="segmented__btn is-active" type="button" data-status="all" aria-pressed="true">Все</button>
+                <button class="segmented__btn" type="button" data-status="active" aria-pressed="false">Активные</button>
+                <button class="segmented__btn" type="button" data-status="done" aria-pressed="false">Купленные</button>
+              </div>
+
+              <label class="toolbar__select">
+                <span class="visually-hidden">Фильтр по категории</span>
+                <select class="form__control form__control--sm" id="categoryFilter">
+                  <option value="all">Все категории</option>
+                  <option value="products">🥦 Продукты</option>
+                  <option value="drinks">🥤 Напитки</option>
+                  <option value="household">🧼 Бытовая химия</option>
+                  <option value="pharmacy">💊 Аптека</option>
+                  <option value="other">📦 Другое</option>
+                </select>
+              </label>
+
+              <button class="btn btn--ghost btn--sm" type="button" id="clearDone">Удалить купленные</button>
+            </div>
+
+            <div class="progress" id="progress" role="progressbar" aria-label="Прогресс покупок" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress__bar" id="progressBar"></div>
+            </div>
+            <p class="progress__label" id="progressLabel">Куплено 0 из 0</p>
+
+            <ul class="item-list" id="itemList" aria-live="polite"></ul>
+
+            <p class="empty" id="emptyState" hidden>Список пока пуст. Добавьте первый товар.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="howTitle">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="howTitle">Как это работает</h2>
+          <p class="section-subtitle">Три простых шага — и поход в магазин становится быстрее.</p>
+        </header>
+
+        <div class="cards">
+          <article class="step-card">
+            <span class="step-card__num" aria-hidden="true">1</span>
+            <h3 class="step-card__title">Добавьте товар</h3>
+            <p class="step-card__text">Введите название, выберите категорию и количество.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num" aria-hidden="true">2</span>
+            <h3 class="step-card__title">Отметьте купленное</h3>
+            <p class="step-card__text">Нажмите на круг рядом с товаром — прогресс обновится.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num" aria-hidden="true">3</span>
+            <h3 class="step-card__title">Следите за прогрессом</h3>
+            <p class="step-card__text">Фильтруйте по статусу и категории, удаляйте лишнее.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tips" id="tips" aria-labelledby="tipsTitle">
+      <div class="container tips__inner">
+        <div class="tips__content">
+          <h2 class="section-title" id="tipsTitle">Полезные советы</h2>
+          <ul class="tips__list">
+            <li>Составляйте список заранее — меньше импульсивных покупок.</li>
+            <li>Группируйте товары по категориям.</li>
+            <li>Отмечайте купленное прямо в магазине.</li>
+          </ul>
+        </div>
+        <aside class="tips__aside" aria-label="Цитата">
+          <p class="tips__quote">«Хороший список покупок экономит время, деньги и нервы».</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="logo__icon" aria-hidden="true">🛒</span>
+        <span>Список покупок</span>
+      </div>
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        <a href="#app">Список</a>
+        <a href="#how">Как это работает</a>
+        <a href="#tips">Советы</a>
+      </nav>
+      <p class="footer__meta">© <span id="year">2025</span> · Вариант 14 · Учебный проект</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно профиля -->
+  <div class="modal" id="profileModal" hidden>
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <button class="modal__close" type="button" id="profileModalClose" aria-label="Закрыть">✕</button>
+      <h3 class="modal__title" id="profileModalTitle">Профиль пользователя</h3>
+      <form class="form" id="profileForm">
+        <div class="form__field">
+          <label class="form__label" for="profileInputName">Ваше имя</label>
+          <input class="form__control" type="text" id="profileInputName" maxlength="30" placeholder="Например, Алексей" />
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="profileInputAvatar">Аватар (эмодзи)</label>
+          <select class="form__control" id="profileInputAvatar">
+            <option value="👤">👤 Пользователь</option>
+            <option value="🛒">🛒 Покупатель</option>
+            <option value="🧑‍🍳">🧑‍🍳 Кулинар</option>
+            <option value="🐱">🐱 Котик</option>
+            <option value="🚀">🚀 Космонавт</option>
+          </select>
+        </div>
+        <button class="btn btn--primary btn--full" type="submit">Сохранить профиль</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Уведомления -->
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Кнопка вверх -->
+  <button class="scroll-top" id="scrollTopBtn" type="button" aria-label="Наверх" title="Наверх">↑</button>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
